@@ -27,8 +27,8 @@ public final class Constants {
 
     public static final int kGearRatio = 12;
 
-    public static final double kTrackWidth = 2;
-    public static final double kWheelCircumference = 0;
+    public static final double kTrackWidth = 22.5; // inches
+    public static final double kWheelCircumference = 18.8; // inches
 
     public static final double kMaxAcceleration = 3.2;
     
