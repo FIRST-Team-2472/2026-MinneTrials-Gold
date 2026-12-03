@@ -3,6 +3,7 @@ package frc.robot.commands;
 import java.util.function.Supplier;
 
 import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.subsystems.TankDriveSubsystem;
 
@@ -31,10 +32,10 @@ public class TankDriveCommand extends Command {
         
         //set motor power based on joysticks
         if (Math.abs(leftJoystickY.get()) > OperatorConstants.kDeadband) {
-            drivePower = leftJoystickY.get();
+            drivePower = leftJoystickY.get() * DriveConstants.kDriveMod;
         }
         if (Math.abs(rightJoystickX.get()) > OperatorConstants.kDeadband) {
-            turnPower = rightJoystickX.get();
+            turnPower = rightJoystickX.get() * DriveConstants.kDriveMod;
         }
         
         tankDriveSubsystem.setMotorPower(drivePower, turnPower);

@@ -64,6 +64,7 @@ public class RobotContainer {
   }
 
   private void intializeAutos(){
+    autoChooser = new SendableChooser<>();
     autoChooser.addOption("DO NOT RUN THIS AUTO......", new PlaceholderAuto());
   }
 

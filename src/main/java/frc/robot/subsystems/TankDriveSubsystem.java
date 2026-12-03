@@ -53,11 +53,11 @@ public class TankDriveSubsystem extends SubsystemBase {
     }
 
     public void setMotorPower(double drivePower, double turnPower) { // sets power of the drive motors
-        drivePower = motorPowerController.calculate(getSpeed(), drivePower); //this getSpeed() too
+        drivePower = motorPowerController.calculate(getSpeed(), drivePower); //this getSpeed() was negative for some reason
         
         //factor in the turn power to create turning
-        double leftPower = drivePower - turnPower;
-        double rightPower = drivePower + turnPower;
+        double leftPower = drivePower + turnPower;
+        double rightPower = drivePower - turnPower;
 
         leftPower = leftLimiter.calculate(leftPower); //limit acceleration
         rightPower = rightLimiter.calculate(rightPower);
@@ -65,8 +65,8 @@ public class TankDriveSubsystem extends SubsystemBase {
         leftPower = MathUtil.clamp(leftPower, -DriveConstants.kMaxDrivePower, DriveConstants.kMaxDrivePower);
         rightPower = MathUtil.clamp(rightPower, -DriveConstants.kMaxDrivePower, DriveConstants.kMaxDrivePower);
 
-        leftDriveMotor.set(leftPower * DriveConstants.kDriveMod); //kDriveMod is the power limit for the motors
-        rightDriveMotor.set(rightPower * DriveConstants.kDriveMod);
+        leftDriveMotor.set(leftPower); //kDriveMod is the power limit for the motors
+        rightDriveMotor.set(rightPower);
     }
 
     @Override
