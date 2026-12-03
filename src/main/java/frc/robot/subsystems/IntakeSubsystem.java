@@ -35,11 +35,6 @@ public class IntakeSubsystem extends SubsystemBase {
         armMotor.set(power);
     }
 
-    // Gets the arm motor speed
-    public double getSpeed() {
-        return armMotor.get();
-    }
-
     // Gets the amount of revolutions from the motor
     public double getArmRotations() {
         return armEncoder.getPosition();

@@ -34,31 +34,24 @@ public class ClawCommand extends Command {
 
     @Override
     public void execute() {
-        // Arm movement handler
-        // If "openClawButton" is held, the arm opens; otherwise it closes
-        if (openClawButton.get()) {
-            intakeSubsystem.setSpeed(1);
-        } else {
-            intakeSubsystem.setSpeed(-1);
-        }
-
-        // Arm limiter
-        // Limits arm from exceeding angles (by encoder)
         double encoderPos = intakeSubsystem.getArmRotations();
         double clawAngle = getAngle(encoderPos);
-        double armSpeed = intakeSubsystem.getSpeed();
-        // Testing if angles are right
         SmartDashboard.putNumber("Arm Angle (test)", clawAngle);
-
-        // I'll put down the conditions as variables for readability
-
-        // The claw motor stops if it exceeds certain angles
-        // and ONLY if the motor direction attempts to exceed them
-        // todo(?): I assume there is a way that this can be more "optimized"
-        boolean clawExceedsClosedAngle = (armSpeed < 0 && clawAngle < 0);
-        boolean clawExceedsOpenAngle = (armSpeed > 0 && clawAngle > maxClawAngle);
-        if (clawExceedsClosedAngle || clawExceedsOpenAngle) {
-            intakeSubsystem.setSpeed(0);
+        
+        if (openClawButton.get()) {
+            // If button is held, the claw opens
+            if (clawAngle > maxClawAngle) {
+                intakeSubsystem.setSpeed(0);
+            } else {
+                intakeSubsystem.setSpeed(1);
+            }
+        } else {
+            // If not held, the claw closes
+            if (clawAngle < 0) {
+                intakeSubsystem.setSpeed(0);
+            } else {
+                intakeSubsystem.setSpeed(-1);
+            }
         }
     }
 
