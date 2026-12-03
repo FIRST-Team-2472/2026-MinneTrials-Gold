@@ -54,6 +54,7 @@ public class ClawCommand extends Command {
 
         // The claw motor stops if it exceeds certain angles
         // and ONLY if the motor direction attempts to exceed them
+        // todo(?): I assume there is a way that this can be more "optimized"
         boolean clawExceedsClosedAngle = (armSpeed < 0 && clawAngle < 0);
         boolean clawExceedsOpenAngle = (armSpeed > 0 && clawAngle > maxClawAngle);
         if (clawExceedsClosedAngle || clawExceedsOpenAngle) {
