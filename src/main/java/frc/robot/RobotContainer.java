@@ -6,7 +6,7 @@ package frc.robot;
 
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.commands.TankDriveCommand;
-import frc.robot.commands.PlaceholderAuto;
+import frc.robot.commands.DriveForwardAuto;
 import frc.robot.subsystems.TankDriveSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj.XboxController;
@@ -65,7 +65,7 @@ public class RobotContainer {
 
   private void intializeAutos(){
     autoChooser = new SendableChooser<>();
-    autoChooser.addOption("DO NOT RUN THIS AUTO......", new PlaceholderAuto());
+    autoChooser.addOption("Drive forward", new DriveForwardAuto(tankDriveSubsystem));
   }
 
   /**
