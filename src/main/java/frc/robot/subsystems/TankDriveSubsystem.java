@@ -1,6 +1,9 @@
 package frc.robot.subsystems;
 
+import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.estimator.DifferentialDrivePoseEstimator;
+import edu.wpi.first.math.filter.SlewRateLimiter;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.DifferentialDriveKinematics;
@@ -15,6 +18,7 @@ import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
 
+import frc.robot.MotorPowerController;
 import frc.robot.Constants.DriveConstants;
 
 import com.ctre.phoenix6.hardware.Pigeon2;
@@ -29,6 +33,10 @@ public class TankDriveSubsystem extends SubsystemBase {
     DifferentialDriveKinematics kinematics = new DifferentialDriveKinematics(Units.inchesToMeters(DriveConstants.kTrackWidth));
     DifferentialDrivePoseEstimator poseEstimator;
 
+    SlewRateLimiter leftLimiter, rightLimiter;
+
+    PIDController motorPowerController;
+
     public TankDriveSubsystem() {
         SparkMaxConfig config = new SparkMaxConfig();
         config.smartCurrentLimit(35);
@@ -37,11 +45,28 @@ public class TankDriveSubsystem extends SubsystemBase {
         rightDriveMotor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
         poseEstimator = new DifferentialDrivePoseEstimator(kinematics, getRotation(), Units.inchesToMeters(getLeftDist()), Units.inchesToMeters(getRightDist()), new Pose2d());
+    
+        leftLimiter = new SlewRateLimiter(DriveConstants.kMaxAcceleration);
+        rightLimiter = new SlewRateLimiter(DriveConstants.kMaxAcceleration);
+
+        motorPowerController = new PIDController(0.1, 0, 0);
     }
 
-    public void setMotorPower(double powerLeft, double powerRight) { // sets power of the drive motors
-        leftDriveMotor.set(powerLeft);
-        rightDriveMotor.set(powerRight);
+    public void setMotorPower(double drivePower, double turnPower) { // sets power of the drive motors
+        drivePower = motorPowerController.calculate(getSpeed(), drivePower); //this getSpeed() too
+        
+        //factor in the turn power to create turning
+        double leftPower = drivePower - turnPower;
+        double rightPower = drivePower + turnPower;
+
+        leftPower = leftLimiter.calculate(leftPower); //limit acceleration
+        rightPower = rightLimiter.calculate(rightPower);
+        
+        leftPower = MathUtil.clamp(leftPower, -DriveConstants.kMaxDrivePower, DriveConstants.kMaxDrivePower);
+        rightPower = MathUtil.clamp(rightPower, -DriveConstants.kMaxDrivePower, DriveConstants.kMaxDrivePower);
+
+        leftDriveMotor.set(leftPower * DriveConstants.kDriveMod); //kDriveMod is the power limit for the motors
+        rightDriveMotor.set(rightPower * DriveConstants.kDriveMod);
     }
 
     @Override
