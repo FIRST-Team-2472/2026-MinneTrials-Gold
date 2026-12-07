@@ -18,7 +18,11 @@ public final class Constants {
     }
     public static class ElevatorConstants {
         public static final double kMaxHeight = 1;
-        public static final int MortorID = 0;
+        public static final int kMotorID = 0;
+        public static final double kMaxSpeed = 0.1;
+        public static final double kWheelCircumference = 0;
+        public static final int kGearRatio = 0;
+        public static final double kMaxAcceleration = 0.1;
     }
 }
 
