@@ -28,12 +28,14 @@ public class Elevator extends Command {
   // Called when the command is initially scheduled.
   @Override
   public void initialize() {
-    height = m_subsystem.getHeight();
+    height = 0;
   }
 
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
+    height = m_subsystem.getHeight();
+
     if (Math.abs(joystickY.get()) > ElevatorConstants.kDeadband) {
       height -= joystickY.get();
     }
