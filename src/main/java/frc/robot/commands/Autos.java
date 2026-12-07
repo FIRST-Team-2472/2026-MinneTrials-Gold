@@ -10,8 +10,8 @@ import edu.wpi.first.wpilibj2.command.Commands;
 
 public final class Autos {
   /** Example static factory for an autonomous command. */
-  public static Command exampleAuto(ElevatorSubsystem subsystem) {
-    return Commands.sequence(subsystem.exampleMethodCommand());
+  public static void exampleAuto(ElevatorSubsystem subsystem) {
+
   }
 
   private Autos() {

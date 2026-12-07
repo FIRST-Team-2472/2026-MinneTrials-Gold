@@ -17,12 +17,13 @@ public final class Constants {
     public static final int kDriverControllerPort = 0;
     }
     public static class ElevatorConstants {
-        public static final double kMaxHeight = 1;
+        public static final double kMaxHeight = 2;
         public static final int kMotorID = 0;
-        public static final double kMaxSpeed = 0.1;
-        public static final double kWheelCircumference = 0;
-        public static final int kGearRatio = 0;
+        public static final double kMaxSpeed = 0.2;
+        public static final double kWheelCircumference = Math.PI*0.25;
+        public static final int kGearRatio = 9;
         public static final double kMaxAcceleration = 0.1;
+        public static final double kDeadband = 0.1;
     }
 }
 

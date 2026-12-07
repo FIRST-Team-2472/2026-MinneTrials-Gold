@@ -9,6 +9,7 @@ import frc.robot.subsystems.ElevatorSubsystem;
 import java.util.function.Supplier;
 
 import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 
 /** An example command that uses an example subsystem. */
@@ -33,7 +34,9 @@ public class Elevator extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    height += joystickY.get();
+    if (Math.abs(joystickY.get()) > ElevatorConstants.kDeadband) {
+      height -= joystickY.get();
+    }
 
     height = MathUtil.clamp(height, 0, ElevatorConstants.kMaxHeight);
 
