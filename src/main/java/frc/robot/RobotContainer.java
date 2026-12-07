@@ -6,7 +6,7 @@ package frc.robot;
 
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.commands.Autos;
-import frc.robot.commands.ClawCommand;
+import frc.robot.commands.IntakeCommand;
 import frc.robot.subsystems.ExampleSubsystem;
 import frc.robot.subsystems.IntakeSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -44,8 +44,8 @@ public class RobotContainer {
    * joysticks}.
    */
   private void configureBindings() {
-    ClawCommand clawCmd = new ClawCommand(intakeSubsystem, () -> m_driverController.a().getAsBoolean());
-    intakeSubsystem.setDefaultCommand(clawCmd);
+    IntakeCommand intakeCmd = new IntakeCommand(intakeSubsystem, () -> m_driverController.a().getAsBoolean());
+    intakeSubsystem.setDefaultCommand(intakeCmd);
   }
 
   /**

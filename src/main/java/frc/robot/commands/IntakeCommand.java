@@ -7,13 +7,13 @@ import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
 import frc.robot.subsystems.IntakeSubsystem;
 
-public class ClawCommand extends Command {
+public class IntakeCommand extends Command {
     private final int maxClawAngle = Constants.IntakeConstants.maxArmAngle;
 
     private IntakeSubsystem intakeSubsystem;
     private Supplier<Boolean> openClawButton;
 
-    public ClawCommand(IntakeSubsystem intakeSubsystem, Supplier<Boolean> openClawButton) {
+    public IntakeCommand(IntakeSubsystem intakeSubsystem, Supplier<Boolean> openClawButton) {
         this.intakeSubsystem = intakeSubsystem;
         this.openClawButton = openClawButton;
         addRequirements(intakeSubsystem);
@@ -37,20 +37,23 @@ public class ClawCommand extends Command {
         double encoderPos = intakeSubsystem.getArmRotations();
         double clawAngle = getAngle(encoderPos);
         SmartDashboard.putNumber("Arm Angle (test)", clawAngle);
-        
-        if (openClawButton.get()) {
+        System.out.println(encoderPos);
+
+        // Of course, if the claw angle reaches the min/max limits, the motor stops
+        // (unless if the motor direction changes)
+        if (!openClawButton.get()) {
             // If button is held, the claw opens
-            if (clawAngle > maxClawAngle) {
+            if (clawAngle > maxClawAngle) { // aka if encoder position reaches 0.333
                 intakeSubsystem.setSpeed(0);
             } else {
-                intakeSubsystem.setSpeed(1);
+                intakeSubsystem.setSpeed(0.5);
             }
         } else {
             // If not held, the claw closes
             if (clawAngle < 0) {
                 intakeSubsystem.setSpeed(0);
             } else {
-                intakeSubsystem.setSpeed(-1);
+                intakeSubsystem.setSpeed(-0.5);
             }
         }
     }
