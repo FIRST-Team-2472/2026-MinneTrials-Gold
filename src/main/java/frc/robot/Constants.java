@@ -21,8 +21,8 @@ public final class Constants {
   }
 
   public static class DriveConstants {
-    public static final int kLeftDriveMotorId = 0;
-    public static final int kRightDriveMotorId = 1;
+    public static final int kLeftDriveMotorId = 4;
+    public static final int kRightDriveMotorId = 6;
     public static final int kPigeonID = 55;
 
     public static final int kGearRatio = 12;
