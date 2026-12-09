@@ -3,35 +3,29 @@
 // the WPILib BSD license file in the root directory of this project.
 
 package frc.robot.subsystems;
-
-import com.revrobotics.spark.SparkBase.PersistMode;
-import com.revrobotics.spark.SparkBase.ResetMode;
-import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.revrobotics.spark.SparkMax;
-import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
-import com.revrobotics.spark.config.SparkMaxConfig;
-
+import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import edu.wpi.first.math.MathUtil;
-
+import com.ctre.phoenix6.configs.CurrentLimitsConfigs;
+import com.ctre.phoenix6.hardware.TalonFX;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.filter.SlewRateLimiter;
-import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.ElevatorConstants;
 
 public class ElevatorSubsystem extends SubsystemBase {
 
-  private SparkMax elevatorMotor;
+  private TalonFX elevatorMotor;
   private PIDController elevatorController;
   private SlewRateLimiter speedLimiter;
 
   /** Creates a new ExampleSubsystem. */
   public ElevatorSubsystem() {
-    elevatorMotor = new SparkMax(ElevatorConstants.kMotorID, MotorType.kBrushless);
-    SparkMaxConfig config = new SparkMaxConfig();
-    config.smartCurrentLimit(35);
-    config.idleMode(IdleMode.kBrake);
-    elevatorMotor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+    elevatorMotor = new TalonFX(ElevatorConstants.kMotorID);
+    TalonFXConfiguration Config = new TalonFXConfiguration();
+    CurrentLimitsConfigs Limits = new CurrentLimitsConfigs();
+    Limits.StatorCurrentLimit = ElevatorConstants.kLimit;
+    Config.withCurrentLimits(Limits);
+    elevatorMotor.getConfigurator().apply(Config);
 
     elevatorController = new PIDController(0.1, 0, 0);
     speedLimiter = new SlewRateLimiter(ElevatorConstants.kMaxAcceleration);
@@ -49,7 +43,7 @@ public class ElevatorSubsystem extends SubsystemBase {
   }
 
   public double getHeight() {
-    return elevatorMotor.getEncoder().getPosition() * ElevatorConstants.kWheelCircumference
+    return elevatorMotor.getPosition().getValueAsDouble() * ElevatorConstants.kWheelCircumference
         / ElevatorConstants.kGearRatio;
   }
 
