@@ -34,28 +34,18 @@ public class IntakeCommand extends Command {
 
     @Override
     public void execute() {
-        double encoderPos = intakeSubsystem.getArmRotations();
-        double clawAngle = getAngle(encoderPos);
-        SmartDashboard.putNumber("Arm Angle (test)", clawAngle);
-        System.out.println(encoderPos);
-
-        // Of course, if the claw angle reaches the min/max limits, the motor stops
-        // (unless if the motor direction changes)
-        if (!openClawButton.get()) {
+        if (openClawButton.get()) {
             // If button is held, the claw opens
-            if (clawAngle > maxClawAngle) { // aka if encoder position reaches 0.333
-                intakeSubsystem.setSpeed(0);
-            } else {
-                intakeSubsystem.setSpeed(0.5);
-            }
+            intakeSubsystem.openClaw();
         } else {
             // If not held, the claw closes
-            if (clawAngle < 0) {
-                intakeSubsystem.setSpeed(0);
-            } else {
-                intakeSubsystem.setSpeed(-0.5);
-            }
+            intakeSubsystem.closeClaw();
         }
+
+        // output claw angle for testing
+        double clawAngle = intakeSubsystem.getClawAngle();
+        SmartDashboard.putNumber("Arm Angle (test)", clawAngle);
+        System.out.println(clawAngle);
     }
 
     @Override

@@ -21,6 +21,14 @@ public class IntakeSubsystem extends SubsystemBase {
     public RelativeEncoder armEncoder;
     //public DigitalInput armButton;
 
+    // Gets the current angle based on amount of revolutions
+    private double getAngle(double rev) {
+        // Assume if `pos` (or revolutions) is 1,
+        // then the angle would be 360 degrees;
+        // 0.5 revolutions would be 180 degrees...
+        return Math.toDegrees(rev * Math.PI * 2);
+    }
+
     public IntakeSubsystem() {
         SparkMaxConfig armConfig = new SparkMaxConfig();
         armConfig.smartCurrentLimit(armSpeedLimit);
@@ -35,11 +43,36 @@ public class IntakeSubsystem extends SubsystemBase {
         armMotor.set(power);
     }
 
-    // TODO: add `openClaw` and `closeClaw` methods and stop when angle limits is reached
-    // (derive from IntakeCommand)
-
     // Gets the amount of revolutions from the motor
     public double getArmRotations() {
         return armEncoder.getPosition();
     }
+
+    // Gets the current angle of the claw (in degrees)
+    public double getClawAngle() {
+        double encoderPos = getArmRotations();
+        return getAngle(encoderPos);
+    }
+
+    // The following methods open/close the claw
+    // The claw stops if certain angles are reached until they move the opposite direction
+
+    // Continuously opens the claw
+    public void openClaw() {
+        if (getClawAngle() >= Constants.IntakeConstants.maxArmAngle) {
+            armMotor.set(0);
+        } else {
+            armMotor.set(0.5);
+        }
+    }
+
+    // Continuously closes the claw
+    public void closeClaw() {
+       if (getClawAngle() <= 0) {
+            armMotor.set(0);
+        } else {
+            armMotor.set(-0.5);
+        }
+    }
+
 }
