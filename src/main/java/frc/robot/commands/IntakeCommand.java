@@ -45,7 +45,6 @@ public class IntakeCommand extends Command {
         // output claw angle for testing
         double clawAngle = intakeSubsystem.getClawAngle();
         SmartDashboard.putNumber("Arm Angle (test)", clawAngle);
-        System.out.println(clawAngle);
     }
 
     @Override

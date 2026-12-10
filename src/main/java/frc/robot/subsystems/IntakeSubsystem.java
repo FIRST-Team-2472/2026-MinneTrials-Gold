@@ -62,16 +62,16 @@ public class IntakeSubsystem extends SubsystemBase {
         if (getClawAngle() >= Constants.IntakeConstants.maxArmAngle) {
             armMotor.set(0);
         } else {
-            armMotor.set(0.5);
+            armMotor.set(0.1);
         }
     }
 
     // Continuously closes the claw
     public void closeClaw() {
-       if (getClawAngle() <= 0) {
+       if (getClawAngle() <= Constants.IntakeConstants.minArmAngle) {
             armMotor.set(0);
         } else {
-            armMotor.set(-0.5);
+            armMotor.set(-0.1);
         }
     }
 

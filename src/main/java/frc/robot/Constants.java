@@ -19,7 +19,8 @@ public final class Constants {
 
   public static class IntakeConstants {
     public static final int armMotorPortId = 3;
-    public static final int armSpeedLimit = 25;
-    public static final int maxArmAngle = 120;
+    public static final int armSpeedLimit = 5;
+    public static final int maxArmAngle = 10000;
+    public static final int minArmAngle = 2200;
   }
 }
