@@ -59,7 +59,7 @@ public class RobotContainer {
 
     tankDriveSubsystem.setDefaultCommand(new TankDriveCommand(
         tankDriveSubsystem,
-        () -> leftJoystick.getY(),
+        () -> -leftJoystick.getY(),
         () -> righJoystick.getX()));
   }
 

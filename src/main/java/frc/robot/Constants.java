@@ -23,16 +23,16 @@ public final class Constants {
   public static class DriveConstants {
     public static final int kLeftDriveMotorId = 4;
     public static final int kRightDriveMotorId = 6;
-    public static final int kPigeonID = 55;
+    public static final int kPigeonID = 13;
 
     public static final int kGearRatio = 12;
 
     public static final double kTrackWidth = 22.5; // inches
     public static final double kWheelCircumference = 18.8; // inches
 
-    public static final double kMaxAcceleration = 3.2; //metres per second (10.5 ft/s or or 126 in/s)
+    public static final double kMaxAcceleration = 0.8; //metres per second (10.5 ft/s or or 126 in/s)
     public static final double kMaxDrivePower = 3.2; //motor power (should limit to 10.5ft/s)
 
-    public static final double kDriveMod = 0.15; //limits drive power based on %
+    public static final double kDriveMod = 0.5; //limits drive power based on %
   }
 }

@@ -8,6 +8,7 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.DifferentialDriveKinematics;
 import edu.wpi.first.math.util.Units;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 import com.revrobotics.spark.SparkBase.PersistMode;
@@ -42,7 +43,7 @@ public class TankDriveSubsystem extends SubsystemBase {
         config.smartCurrentLimit(35);
         config.idleMode(IdleMode.kBrake);
         leftDriveMotor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-        rightDriveMotor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        rightDriveMotor.configure(config.inverted(true), ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
         poseEstimator = new DifferentialDrivePoseEstimator(kinematics, getRotation(), Units.inchesToMeters(getLeftDist()), Units.inchesToMeters(getRightDist()), new Pose2d());
     
@@ -53,17 +54,19 @@ public class TankDriveSubsystem extends SubsystemBase {
     }
 
     public void setMotorPower(double drivePower, double turnPower) { // sets power of the drive motors
-        drivePower = motorPowerController.calculate(getSpeed(), drivePower); //this getSpeed() was negative for some reason
+        //drivePower = motorPowerController.calculate(getSpeed(), drivePower); //this getSpeed() was negative for some reason
         
         //factor in the turn power to create turning
         double leftPower = drivePower + turnPower;
         double rightPower = drivePower - turnPower;
+        SmartDashboard.putNumber("leftPower", leftPower);
+        SmartDashboard.putNumber("rightPower", rightPower);
 
         leftPower = leftLimiter.calculate(leftPower); //limit acceleration
         rightPower = rightLimiter.calculate(rightPower);
         
-        leftPower = MathUtil.clamp(leftPower, -DriveConstants.kMaxDrivePower, DriveConstants.kMaxDrivePower);
-        rightPower = MathUtil.clamp(rightPower, -DriveConstants.kMaxDrivePower, DriveConstants.kMaxDrivePower);
+        //leftPower = MathUtil.clamp(leftPower, -DriveConstants.kMaxDrivePower, DriveConstants.kMaxDrivePower);
+        //rightPower = MathUtil.clamp(rightPower, -DriveConstants.kMaxDrivePower, DriveConstants.kMaxDrivePower);
 
         leftDriveMotor.set(leftPower); //kDriveMod is the power limit for the motors
         rightDriveMotor.set(rightPower);
