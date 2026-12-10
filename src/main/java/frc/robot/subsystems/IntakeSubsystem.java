@@ -13,6 +13,7 @@ import frc.robot.Constants;
 public class IntakeSubsystem extends SubsystemBase {
     private final int armMotorPortId = Constants.IntakeConstants.armMotorPortId;
     private final int armSpeedLimit = Constants.IntakeConstants.armSpeedLimit;
+    private final int maxArmAngle = Constants.IntakeConstants.maxArmAngle;
 
     // Assume that there's 1 arm motor and an encoder* to limit angles
     // *If button is implemented, use `DigitalInput` instead for binding physical button presses from the arm
