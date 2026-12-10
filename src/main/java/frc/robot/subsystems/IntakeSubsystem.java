@@ -35,6 +35,9 @@ public class IntakeSubsystem extends SubsystemBase {
         armMotor.set(power);
     }
 
+    // TODO: add `openClaw` and `closeClaw` methods and stop when angle limits is reached
+    // (derive from IntakeCommand)
+
     // Gets the amount of revolutions from the motor
     public double getArmRotations() {
         return armEncoder.getPosition();
