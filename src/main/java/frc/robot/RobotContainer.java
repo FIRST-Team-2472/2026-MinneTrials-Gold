@@ -6,6 +6,7 @@ package frc.robot;
 
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.commands.TankDriveCommand;
+import frc.robot.commands.PlaceholderAuto;
 import frc.robot.subsystems.TankDriveSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj.XboxController;
@@ -36,6 +37,7 @@ public class RobotContainer {
   public RobotContainer() {
     // Configure the trigger bindings
     configureBindings();
+    intializeAutos();
   }
 
   /**
@@ -52,12 +54,18 @@ public class RobotContainer {
    * {@link edu.wpi.first.wpilibj2.command.button.CommandJoystick Flight
    * joysticks}.
    */
+
   private void configureBindings() {
 
     tankDriveSubsystem.setDefaultCommand(new TankDriveCommand(
         tankDriveSubsystem,
-        () -> leftJoystick.getY(),
+        () -> -leftJoystick.getY(),
         () -> righJoystick.getX()));
+  }
+
+  private void intializeAutos(){
+    autoChooser = new SendableChooser<>();
+    autoChooser.addOption("DO NOT RUN THIS AUTO......", new PlaceholderAuto());
   }
 
   /**
