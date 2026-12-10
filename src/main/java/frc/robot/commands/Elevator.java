@@ -35,7 +35,7 @@ public class Elevator extends Command {
   @Override
   public void execute() {
     height = m_subsystem.getHeight();
-
+    SmartDashboard.putNumber("height", height);
     if (Math.abs(joystickY.get()) > ElevatorConstants.kDeadband) {
       height -= joystickY.get();
     }

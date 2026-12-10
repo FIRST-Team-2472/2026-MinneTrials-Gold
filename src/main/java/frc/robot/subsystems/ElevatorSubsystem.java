@@ -18,12 +18,11 @@ public class ElevatorSubsystem extends SubsystemBase {
   private PIDController elevatorController;
   private SlewRateLimiter speedLimiter;
 
-  /** Creates a new ExampleSubsystem. */
   public ElevatorSubsystem() {
     elevatorMotor = new TalonFX(ElevatorConstants.kMotorID);
     TalonFXConfiguration Config = new TalonFXConfiguration();
     CurrentLimitsConfigs Limits = new CurrentLimitsConfigs();
-    Limits.StatorCurrentLimit = ElevatorConstants.kLimit;
+    Limits.StatorCurrentLimit = ElevatorConstants.kCurrentLimit;
     Config.withCurrentLimits(Limits);
     elevatorMotor.getConfigurator().apply(Config);
 
