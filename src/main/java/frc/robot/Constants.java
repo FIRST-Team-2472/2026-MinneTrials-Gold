@@ -46,5 +46,12 @@ public final class Constants {
 
     public static final double kDriveMod = 0.5; //limits drive power based on %
   }
+
+  public static class IntakeConstants {
+    public static final int armMotorPortId = 3;
+    public static final int armSpeedLimit = 1;
+    public static final int maxArmAngle = 8000;
+    public static final int minArmAngle = 150;
+  }
 }
 

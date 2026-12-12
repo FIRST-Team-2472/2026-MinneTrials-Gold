@@ -5,6 +5,8 @@
 package frc.robot;
 
 import frc.robot.Constants.OperatorConstants;
+import frc.robot.commands.IntakeCommand;
+import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.commands.Elevator;
 import frc.robot.subsystems.ElevatorSubsystem;
 import frc.robot.commands.TankDriveCommand;
@@ -26,6 +28,7 @@ import edu.wpi.first.wpilibj.Joystick;
  */
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
+  private final IntakeSubsystem intakeSubsystem = new IntakeSubsystem();
   private final ElevatorSubsystem elevatorSubsystem = new ElevatorSubsystem();
   private final TankDriveSubsystem tankDriveSubsystem = new TankDriveSubsystem();
 
@@ -58,6 +61,8 @@ public class RobotContainer {
    * joysticks}.
    */
   private void configureBindings() {
+    IntakeCommand intakeCmd = new IntakeCommand(intakeSubsystem, () -> xboxController.getAButton());
+    intakeSubsystem.setDefaultCommand(intakeCmd);
     // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
     elevatorSubsystem.setDefaultCommand(new Elevator(elevatorSubsystem, () -> xboxController.getLeftY()));
 
