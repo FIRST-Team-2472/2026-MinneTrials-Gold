@@ -20,14 +20,15 @@ public final class Constants {
     public static final double kDeadband = 0.1;
     }
     public static class ElevatorConstants {
-        public static final double kMaxHeight = 15;
+        public static final double kMaxHeight = 16.8;
         public static final int kMotorID = 55;
-        public static final double kMaxSpeed = 0.2;
+        public static final double kMaxSpeed = 0.8;
         public static final double kWheelCircumference = Math.PI*0.75;
         public static final int kGearRatio = 9;
-        public static final double kMaxAcceleration = 0.1;
+        public static final double kMaxAcceleration = 0.8;
         public static final double kDeadband = 0.1;
         public static final int kCurrentLimit = 35;
+        public static final double kSpeedMod = 1.8; // Multiplied by the controller value to make the elevator move faster
     }
 
   public static class DriveConstants {
