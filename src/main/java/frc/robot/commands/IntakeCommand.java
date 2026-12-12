@@ -33,9 +33,7 @@ public class IntakeCommand extends Command {
 
         // output claw angle for testing
         double clawAngle = intakeSubsystem.getClawAngle();
-        double clawRotation = intakeSubsystem.getArmRotations();
         SmartDashboard.putNumber("Arm Angle", clawAngle);
-        SmartDashboard.putNumber("Arm Rotations", clawRotation);
     }
 
     @Override
