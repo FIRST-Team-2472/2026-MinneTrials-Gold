@@ -29,7 +29,7 @@ public final class Constants {
         public static final double kDeadband = 0.1;
         public static final int kCurrentLimit = 35;
         public static final double kSpeedMod = 1.8; // Multiplied by the controller value to make the elevator move faster
-        public static final double kHeightAccelLimitMod = 0.1;
+        public static final double kHeightAccelLimitMod = 0.03;
     }
 
   public static class DriveConstants {
