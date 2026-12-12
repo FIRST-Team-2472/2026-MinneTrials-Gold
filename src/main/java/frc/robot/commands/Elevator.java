@@ -42,7 +42,8 @@ public class Elevator extends Command {
     height = m_subsystem.getHeight();
     SmartDashboard.putNumber("height", height);
 
-    double newDriveLimit = DriveConstants.kMinAccelerationLimit + height * ElevatorConstants.kHeightAccelLimitMod;
+    double newDriveLimit = DriveConstants.kMinAccelerationLimit - height * ElevatorConstants.kHeightAccelLimitMod;
+    SmartDashboard.putNumber("max acceleration", newDriveLimit);
     tankDriveSubsystem.setAccelerationLimit(newDriveLimit);
 
     if (Math.abs(joystickY.get()) > ElevatorConstants.kDeadband) {

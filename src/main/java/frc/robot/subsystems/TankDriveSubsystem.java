@@ -35,7 +35,7 @@ public class TankDriveSubsystem extends SubsystemBase {
     DifferentialDriveKinematics kinematics = new DifferentialDriveKinematics(Units.inchesToMeters(DriveConstants.kTrackWidth));
     DifferentialDrivePoseEstimator poseEstimator;
 
-    AccelLimiter rateLimiter;
+    AccelLimiter leftLimiter, rightLimiter;
 
     PIDController motorPowerController;
 
@@ -48,7 +48,8 @@ public class TankDriveSubsystem extends SubsystemBase {
 
         poseEstimator = new DifferentialDrivePoseEstimator(kinematics, getRotation(), Units.inchesToMeters(getLeftDist()), Units.inchesToMeters(getRightDist()), new Pose2d());
     
-        rateLimiter = new AccelLimiter(DriveConstants.kMinAccelerationLimit);
+        leftLimiter = new AccelLimiter(DriveConstants.kMinAccelerationLimit);
+        rightLimiter = new AccelLimiter(DriveConstants.kMinAccelerationLimit);
 
         motorPowerController = new PIDController(0.1, 0, 0);
     }
@@ -62,8 +63,8 @@ public class TankDriveSubsystem extends SubsystemBase {
         SmartDashboard.putNumber("leftPower", leftPower);
         SmartDashboard.putNumber("rightPower", rightPower);
 
-        leftPower = rateLimiter.calculate(leftPower); //limit acceleration
-        rightPower = rateLimiter.calculate(rightPower);
+        leftPower = leftLimiter.calculate(leftPower); //limit acceleration
+        rightPower = rightLimiter.calculate(rightPower);
         
         //leftPower = MathUtil.clamp(leftPower, -DriveConstants.kMaxDrivePower, DriveConstants.kMaxDrivePower);
         //rightPower = MathUtil.clamp(rightPower, -DriveConstants.kMaxDrivePower, DriveConstants.kMaxDrivePower);
@@ -102,6 +103,7 @@ public class TankDriveSubsystem extends SubsystemBase {
     }
 
     public void setAccelerationLimit(double limit) {
-        rateLimiter.setLimit(limit);
+        leftLimiter.setLimit(limit);
+        rightLimiter.setLimit(limit);
     }
 }
