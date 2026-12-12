@@ -60,7 +60,7 @@ public class IntakeSubsystem extends SubsystemBase {
         if (getClawAngle() >= maxArmAngle) {
             armMotor.set(0);
         } else {
-            armMotor.set(0.1);
+            armMotor.set(0.2);
         }
     }
 
@@ -69,7 +69,7 @@ public class IntakeSubsystem extends SubsystemBase {
        if (getClawAngle() <= minArmAngle) {
             armMotor.set(0);
         } else {
-            armMotor.set(-0.1);
+            armMotor.set(-0.2);
         }
     }
 
