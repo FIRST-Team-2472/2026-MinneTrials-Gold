@@ -14,7 +14,37 @@ package frc.robot;
  */
 public final class Constants {
   public static class OperatorConstants {
-    public static final int kDriverControllerPort = 0;
+    public static final int kXboxControllerPort = 0;
+    public static final int kLeftJoystickPort = 1;
+    public static final int kRightJoystickPort = 2;
+    public static final double kDeadband = 0.1;
+    }
+    public static class ElevatorConstants {
+        public static final double kMaxHeight = 16.8;
+        public static final int kMotorID = 55;
+        public static final double kMaxSpeed = 0.8;
+        public static final double kWheelCircumference = Math.PI*0.75;
+        public static final int kGearRatio = 9;
+        public static final double kMaxAcceleration = 0.8;
+        public static final double kDeadband = 0.1;
+        public static final int kCurrentLimit = 35;
+        public static final double kSpeedMod = 1.8; // Multiplied by the controller value to make the elevator move faster
+    }
+
+  public static class DriveConstants {
+    public static final int kLeftDriveMotorId = 4;
+    public static final int kRightDriveMotorId = 6;
+    public static final int kPigeonID = 13;
+
+    public static final int kGearRatio = 12;
+
+    public static final double kTrackWidth = 22.5; // inches
+    public static final double kWheelCircumference = 18.8; // inches
+
+    public static final double kMaxAcceleration = 0.8; //metres per second (10.5 ft/s or or 126 in/s)
+    public static final double kMaxDrivePower = 3.2; //motor power (should limit to 10.5ft/s)
+
+    public static final double kDriveMod = 0.5; //limits drive power based on %
   }
 
   public static class IntakeConstants {
@@ -24,3 +54,4 @@ public final class Constants {
     public static final int minArmAngle = 0;
   }
 }
+
