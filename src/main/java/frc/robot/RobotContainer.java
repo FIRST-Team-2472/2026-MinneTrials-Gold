@@ -59,7 +59,7 @@ public class RobotContainer {
    */
   private void configureBindings() {
     // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
-    elevatorSubsystem.setDefaultCommand(new Elevator(elevatorSubsystem, () -> xboxController.getLeftY()));
+    elevatorSubsystem.setDefaultCommand(new Elevator(elevatorSubsystem, tankDriveSubsystem, () -> xboxController.getLeftY()));
 
     tankDriveSubsystem.setDefaultCommand(new TankDriveCommand(
         tankDriveSubsystem,

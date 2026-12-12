@@ -3,8 +3,10 @@
 // the WPILib BSD license file in the root directory of this project.
 
 package frc.robot.commands;
+import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.ElevatorConstants;
 import frc.robot.subsystems.ElevatorSubsystem;
+import frc.robot.subsystems.TankDriveSubsystem;
 
 import java.util.function.Supplier;
 
@@ -16,12 +18,15 @@ import edu.wpi.first.wpilibj2.command.Command;
 public class Elevator extends Command {
 
   private final ElevatorSubsystem m_subsystem;
+  private final TankDriveSubsystem tankDriveSubsystem;
   Supplier<Double> joystickY;
   double height;
 
-  public Elevator(ElevatorSubsystem subsystem, Supplier<Double> joystickY) {
+  public Elevator(ElevatorSubsystem subsystem, TankDriveSubsystem tankDriveSubsystem, Supplier<Double> joystickY) {
     m_subsystem = subsystem;
+    this.tankDriveSubsystem = tankDriveSubsystem;
     this.joystickY = joystickY;
+
     addRequirements(subsystem);
   }
 
@@ -36,6 +41,9 @@ public class Elevator extends Command {
   public void execute() {
     height = m_subsystem.getHeight();
     SmartDashboard.putNumber("height", height);
+
+    double newDriveLimit = DriveConstants.kMinAccelerationLimit + height * ElevatorConstants.kHeightAccelLimitMod;
+    tankDriveSubsystem.setAccelerationLimit(newDriveLimit);
 
     if (Math.abs(joystickY.get()) > ElevatorConstants.kDeadband) {
       height -= joystickY.get() * ElevatorConstants.kSpeedMod;

@@ -34,7 +34,7 @@ public class TankDriveSubsystem extends SubsystemBase {
     DifferentialDriveKinematics kinematics = new DifferentialDriveKinematics(Units.inchesToMeters(DriveConstants.kTrackWidth));
     DifferentialDrivePoseEstimator poseEstimator;
 
-    SlewRateLimiter leftLimiter, rightLimiter;
+    SlewRateLimiter rateLimiter;
 
     PIDController motorPowerController;
 
@@ -47,8 +47,7 @@ public class TankDriveSubsystem extends SubsystemBase {
 
         poseEstimator = new DifferentialDrivePoseEstimator(kinematics, getRotation(), Units.inchesToMeters(getLeftDist()), Units.inchesToMeters(getRightDist()), new Pose2d());
     
-        leftLimiter = new SlewRateLimiter(DriveConstants.kMaxAcceleration);
-        rightLimiter = new SlewRateLimiter(DriveConstants.kMaxAcceleration);
+        rateLimiter = new SlewRateLimiter(DriveConstants.kMinAccelerationLimit);
 
         motorPowerController = new PIDController(0.1, 0, 0);
     }
@@ -62,8 +61,8 @@ public class TankDriveSubsystem extends SubsystemBase {
         SmartDashboard.putNumber("leftPower", leftPower);
         SmartDashboard.putNumber("rightPower", rightPower);
 
-        leftPower = leftLimiter.calculate(leftPower); //limit acceleration
-        rightPower = rightLimiter.calculate(rightPower);
+        leftPower = rateLimiter.calculate(leftPower); //limit acceleration
+        rightPower = rateLimiter.calculate(rightPower);
         
         //leftPower = MathUtil.clamp(leftPower, -DriveConstants.kMaxDrivePower, DriveConstants.kMaxDrivePower);
         //rightPower = MathUtil.clamp(rightPower, -DriveConstants.kMaxDrivePower, DriveConstants.kMaxDrivePower);
@@ -99,5 +98,10 @@ public class TankDriveSubsystem extends SubsystemBase {
 
         double inchSpeed = (leftV + rightV) / 2 / DriveConstants.kGearRatio * DriveConstants.kWheelCircumference; // calculate speed in inches per minute
         return Units.inchesToMeters(inchSpeed) / 60; // divide by 60 to convert from per minute to per second
+    }
+
+    public void setAccelerationLimit(double limit) {
+        double lastValue = rateLimiter.lastValue();
+        rateLimiter = new SlewRateLimiter(limit, -limit, lastValue);
     }
 }
