@@ -5,6 +5,8 @@
 package frc.robot;
 
 import frc.robot.Constants.OperatorConstants;
+import frc.robot.commands.Elevator;
+import frc.robot.subsystems.ElevatorSubsystem;
 import frc.robot.commands.TankDriveCommand;
 import frc.robot.commands.DriveForwardAuto;
 import frc.robot.subsystems.TankDriveSubsystem;
@@ -24,6 +26,7 @@ import edu.wpi.first.wpilibj.Joystick;
  */
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
+  private final ElevatorSubsystem elevatorSubsystem = new ElevatorSubsystem();
   private final TankDriveSubsystem tankDriveSubsystem = new TankDriveSubsystem();
 
   private final Joystick leftJoystick = new Joystick(OperatorConstants.kLeftJoystickPort);
@@ -54,12 +57,13 @@ public class RobotContainer {
    * {@link edu.wpi.first.wpilibj2.command.button.CommandJoystick Flight
    * joysticks}.
    */
-
   private void configureBindings() {
+    // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
+    elevatorSubsystem.setDefaultCommand(new Elevator(elevatorSubsystem, () -> xboxController.getLeftY()));
 
     tankDriveSubsystem.setDefaultCommand(new TankDriveCommand(
         tankDriveSubsystem,
-        () -> leftJoystick.getY(),
+        () -> -leftJoystick.getY(),
         () -> righJoystick.getX()));
   }
 
@@ -67,7 +71,6 @@ public class RobotContainer {
     autoChooser = new SendableChooser<>();
     autoChooser.addOption("Drive forward", new DriveForwardAuto(tankDriveSubsystem));
   }
-
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
    *

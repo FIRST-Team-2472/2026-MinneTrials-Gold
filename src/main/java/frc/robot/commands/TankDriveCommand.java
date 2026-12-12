@@ -2,6 +2,7 @@ package frc.robot.commands;
 
 import java.util.function.Supplier;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OperatorConstants;
@@ -22,8 +23,7 @@ public class TankDriveCommand extends Command {
     
 
     @Override
-    public void initialize() {
-    }
+    public void initialize() {}
 
     @Override
     public void execute() {
@@ -39,6 +39,9 @@ public class TankDriveCommand extends Command {
         }
         
         tankDriveSubsystem.setMotorPower(drivePower, turnPower);
+
+        SmartDashboard.putNumber("leftDist", tankDriveSubsystem.getLeftDist());
+        SmartDashboard.putNumber("rightDist", tankDriveSubsystem.getRightDist());
     }
 
     @Override
