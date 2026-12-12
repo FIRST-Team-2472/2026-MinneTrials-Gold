@@ -19,6 +19,7 @@ import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
 
+import frc.robot.AccelLimiter;
 import frc.robot.MotorPowerController;
 import frc.robot.Constants.DriveConstants;
 
@@ -34,7 +35,7 @@ public class TankDriveSubsystem extends SubsystemBase {
     DifferentialDriveKinematics kinematics = new DifferentialDriveKinematics(Units.inchesToMeters(DriveConstants.kTrackWidth));
     DifferentialDrivePoseEstimator poseEstimator;
 
-    SlewRateLimiter leftLimiter, rightLimiter;
+    AccelLimiter leftLimiter, rightLimiter;
 
     PIDController motorPowerController;
 
@@ -47,8 +48,8 @@ public class TankDriveSubsystem extends SubsystemBase {
 
         poseEstimator = new DifferentialDrivePoseEstimator(kinematics, getRotation(), Units.inchesToMeters(getLeftDist()), Units.inchesToMeters(getRightDist()), new Pose2d());
     
-        leftLimiter = new SlewRateLimiter(DriveConstants.kMaxAcceleration);
-        rightLimiter = new SlewRateLimiter(DriveConstants.kMaxAcceleration);
+        leftLimiter = new AccelLimiter(DriveConstants.kMinAccelerationLimit);
+        rightLimiter = new AccelLimiter(DriveConstants.kMinAccelerationLimit);
 
         motorPowerController = new PIDController(0.1, 0, 0);
     }
@@ -99,5 +100,10 @@ public class TankDriveSubsystem extends SubsystemBase {
 
         double inchSpeed = (leftV + rightV) / 2 / DriveConstants.kGearRatio * DriveConstants.kWheelCircumference; // calculate speed in inches per minute
         return Units.inchesToMeters(inchSpeed) / 60; // divide by 60 to convert from per minute to per second
+    }
+
+    public void setAccelerationLimit(double limit) {
+        leftLimiter.setLimit(limit);
+        rightLimiter.setLimit(limit);
     }
 }
