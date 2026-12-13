@@ -20,12 +20,14 @@ public class Elevator extends Command {
   private final ElevatorSubsystem m_subsystem;
   private final TankDriveSubsystem tankDriveSubsystem;
   Supplier<Double> joystickY;
+  Supplier<Boolean> bypassButton;
   double height;
 
-  public Elevator(ElevatorSubsystem subsystem, TankDriveSubsystem tankDriveSubsystem, Supplier<Double> joystickY) {
+  public Elevator(ElevatorSubsystem subsystem, TankDriveSubsystem tankDriveSubsystem, Supplier<Double> joystickY, Supplier<Boolean> bypassButton) {
     m_subsystem = subsystem;
     this.tankDriveSubsystem = tankDriveSubsystem;
     this.joystickY = joystickY;
+    this.bypassButton = bypassButton;
 
     addRequirements(subsystem);
   }
@@ -50,7 +52,12 @@ public class Elevator extends Command {
       height -= joystickY.get() * ElevatorConstants.kSpeedMod;
     }
 
-    height = MathUtil.clamp(height, 0, ElevatorConstants.kMaxHeight);
+    if (bypassButton.get()) { // If the y button is pressed, bypass min height and set new 0 when released.
+      height = MathUtil.clamp(height, -ElevatorConstants.kMaxHeight, ElevatorConstants.kMaxHeight);
+      m_subsystem.resetEncoder();
+    } else {
+      height = MathUtil.clamp(height, 0, ElevatorConstants.kMaxHeight);
+    }
 
     m_subsystem.calcSpeed(height);
   }

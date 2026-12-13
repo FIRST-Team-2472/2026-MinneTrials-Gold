@@ -64,7 +64,7 @@ public class RobotContainer {
     IntakeCommand intakeCmd = new IntakeCommand(intakeSubsystem, () -> xboxController.getAButton());
     intakeSubsystem.setDefaultCommand(intakeCmd);
     // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
-    elevatorSubsystem.setDefaultCommand(new Elevator(elevatorSubsystem, tankDriveSubsystem, () -> xboxController.getLeftY()));
+    elevatorSubsystem.setDefaultCommand(new Elevator(elevatorSubsystem, tankDriveSubsystem, () -> xboxController.getLeftY(), () -> xboxController.getYButton()));
 
     tankDriveSubsystem.setDefaultCommand(new TankDriveCommand(
         tankDriveSubsystem,

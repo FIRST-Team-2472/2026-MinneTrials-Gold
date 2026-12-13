@@ -46,6 +46,10 @@ public class ElevatorSubsystem extends SubsystemBase {
         / ElevatorConstants.kGearRatio;
   }
 
+  public void resetEncoder() {
+    elevatorMotor.setPosition(0);
+  }
+
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
