@@ -106,4 +106,10 @@ public class TankDriveSubsystem extends SubsystemBase {
         leftLimiter.setLimit(limit);
         rightLimiter.setLimit(limit);
     }
+
+    public void close() {
+        leftDriveMotor.close();
+        rightDriveMotor.close();
+        gyro.close();
+    }
 }

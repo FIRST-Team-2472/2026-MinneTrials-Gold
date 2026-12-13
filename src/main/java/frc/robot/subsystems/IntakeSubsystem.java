@@ -73,4 +73,8 @@ public class IntakeSubsystem extends SubsystemBase {
         }
     }
 
+    public void close() {
+        armMotor.close();
+    }
+
 }
