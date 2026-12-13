@@ -10,11 +10,12 @@ import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.commands.Elevator;
 import frc.robot.subsystems.ElevatorSubsystem;
 import frc.robot.commands.TankDriveCommand;
-import frc.robot.commands.PlaceholderAuto;
+import frc.robot.commands.DriveForwardAuto;
 import frc.robot.subsystems.TankDriveSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj.Joystick;
 
 /**
@@ -74,7 +75,9 @@ public class RobotContainer {
 
   private void intializeAutos(){
     autoChooser = new SendableChooser<>();
-    autoChooser.addOption("DO NOT RUN THIS AUTO......", new PlaceholderAuto());
+    autoChooser.addOption("Drive forward", new DriveForwardAuto(tankDriveSubsystem));
+
+    SmartDashboard.putData(autoChooser);
   }
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
