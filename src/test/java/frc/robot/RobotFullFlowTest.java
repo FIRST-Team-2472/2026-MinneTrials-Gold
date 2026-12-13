@@ -135,6 +135,44 @@ class RobotFullFlowTest {
     assertEquals(0.0, intakeSubsystem.armMotor.get(), 1e-6);
   }
 
+  @Test
+  void commandExecuteLoopsCompoundChangesOverTime() {
+    // Example: Using a loop to test how repeated CommandScheduler.run() -> execute() calls
+    // compound state changes over simulated 20ms robot loops.
+    AtomicReference<Double> driveStickY = new AtomicReference<>(0.8); // Target motor power = 0.8 * 0.5 = 0.4
+    AtomicReference<Double> turnStickX = new AtomicReference<>(0.0);
+
+    TankDriveCommand tankDriveCommand =
+        new TankDriveCommand(tankDriveSubsystem, driveStickY::get, turnStickX::get);
+
+    CommandScheduler scheduler = CommandScheduler.getInstance();
+    scheduler.schedule(tankDriveCommand);
+
+    double previousLeftOutput = 0.0;
+    // Run 25 loops * 0.02s = 0.50s total.
+    // With kMinAccelerationLimit = 0.8/s, each 20ms tick can increase output by at most 0.016.
+    for (int step = 0; step < 25; step++) {
+      SimHooks.stepTiming(0.02);
+      scheduler.run();
+
+      double currentLeftOutput = tankDriveSubsystem.getLeftMotorOutput();
+      assertTrue(
+          currentLeftOutput > previousLeftOutput,
+          "Motor output should compound upward on step " + step);
+
+      if (step == 0) {
+        // After 1 tick (0.02s), AccelLimiter caps output well below the 0.4 target.
+        assertEquals(0.016, currentLeftOutput, 1e-3);
+      }
+
+      previousLeftOutput = currentLeftOutput;
+    }
+
+    // After 0.50s (25 * 0.016 = 0.40), the compounded output reaches the 0.4 target.
+    assertEquals(0.4, tankDriveSubsystem.getLeftMotorOutput(), 1e-3);
+    assertEquals(0.4, tankDriveSubsystem.getRightMotorOutput(), 1e-3);
+  }
+
   /*
    * Additional full-flow and integration tests students should consider:
    * - Autonomous flow: Verify RobotContainer.getAutonomousCommand() schedules and runs the selected
