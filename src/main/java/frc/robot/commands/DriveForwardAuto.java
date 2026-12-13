@@ -20,7 +20,7 @@ public class DriveForwardAuto extends Command {
 
     @Override
     public void execute() {
-        tankDriveSubsystem.setMotorPower(0.15, 0);
+        tankDriveSubsystem.setMotorPower(0.25, 0);
     }
 
     @Override
