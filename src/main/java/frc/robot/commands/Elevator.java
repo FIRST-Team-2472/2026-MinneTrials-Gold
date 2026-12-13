@@ -55,6 +55,7 @@ public class Elevator extends Command {
     if (bypassButton.get()) { // If the y button is pressed, bypass min height and set new 0 when released.
       height = MathUtil.clamp(height, -ElevatorConstants.kMaxHeight, ElevatorConstants.kMaxHeight);
       m_subsystem.resetEncoder();
+      height += joystickY.get() * ElevatorConstants.kSpeedMod / 2;
     } else {
       height = MathUtil.clamp(height, 0, ElevatorConstants.kMaxHeight);
     }
